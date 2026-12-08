@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" fill="none">
+  <title>Placeholder ilustrado de ferramentas de acabamento</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#59634B"/><stop offset="1" stop-color="#293C2D"/></linearGradient></defs>
+  <path d="M0 0h1000v400H0z" fill="url(#bg)"/>
+  <path d="M0 65h1000M0 139h1000M0 213h1000M0 287h1000M0 361h1000" stroke="#C3BE92" stroke-opacity=".08" stroke-width="2"/>
+  <g transform="translate(120 35) rotate(-16 140 140)">
+    <circle cx="77" cy="239" r="33" stroke="#C6C29A" stroke-width="12"/><circle cx="164" cy="239" r="33" stroke="#C6C29A" stroke-width="12"/>
+    <path d="m95 211 105-172-49 143-4 34M146 211 43 39l50 143 3 34" fill="#939F7A" stroke="#C6C29A" stroke-width="3"/>
+    <circle cx="120" cy="173" r="7" fill="#D6CF9D"/>
+  </g>
+  <g transform="translate(394 78) rotate(9 80 120)">
+    <rect x="10" y="10" width="123" height="237" rx="12" fill="#253E2A" stroke="#919D76" stroke-width="3"/>
+    <path d="M22 30h104M22 45h104M22 60h104M22 75h104M22 90h104M22 105h104M22 120h104M22 135h104M22 150h104M22 165h104M22 180h104M22 195h104M22 210h104M22 225h104" stroke="#687F57" stroke-width="3"/>
+    <path d="M42 12v233" stroke="#B1B58A" stroke-width="5"/>
+  </g>
+  <g transform="translate(641 59) rotate(20 100 140)">
+    <path d="M53 20h136v43H53z" fill="#B9BC94" stroke="#DCDAAF" stroke-width="3"/>
+    <path d="M46 63h62v35H46z" fill="#718260"/><path d="m76 94 15 170c1 17-18 27-28 11L45 100Z" fill="#273D28" stroke="#A4AF81" stroke-width="4"/>
+    <circle cx="76" cy="108" r="5" fill="#D3CC98"/><path d="M70 35h98M70 48h80" stroke="#6B7E5B" stroke-width="3"/>
+  </g>
+  <path d="M0 0h1000v400H0z" fill="#132D1B" fill-opacity=".15"/>
+</svg>

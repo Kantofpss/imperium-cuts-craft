@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" fill="none">
+  <title>Placeholder de foto do ambiente da barbearia</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#59624B"/><stop offset="1" stop-color="#25372B"/></linearGradient></defs>
+  <path d="M0 0h640v800H0z" fill="url(#bg)"/>
+  <path d="M0 588h640v212H0z" fill="#35412F"/>
+  <path d="m0 710 640-140M180 588 0 800m330-212-20 212m190-212 130 212" stroke="#8B9172" stroke-opacity=".19" stroke-width="3"/>
+  <path d="M81 485V181a99 99 0 0 1 198 0v304zM361 485V181a99 99 0 0 1 198 0v304z" fill="#20392C" stroke="#ADAB81" stroke-width="7"/>
+  <path d="M90 478V185a90 90 0 0 1 180 0v293zM370 478V185a90 90 0 0 1 180 0v293z" fill="#65755B" fill-opacity=".6"/>
+  <path d="m95 359 169-150m111 150 169-150" stroke="#E3E4BE" stroke-opacity=".08" stroke-width="20"/>
+  <path d="M64 480h232v15H64zm280 0h232v15H344z" fill="#B9A97E"/>
+  <path d="M76 496h208v30H76zm280 0h208v30H356z" fill="#273B2A"/>
+  <path d="M315 146h10v238h-10z" fill="#E2C990"/>
+  <g stroke="#AAAA82" stroke-width="4">
+    <ellipse cx="177" cy="715" rx="62" ry="12" fill="#7E8666"/><path d="M177 618v85" stroke-width="17"/><rect x="110" y="456" width="136" height="137" rx="18" fill="#2C4330"/><path d="M131 471v104m23-104v104m23-104v104m23-104v104m23-104v104" stroke-opacity=".25" stroke-width="2"/><rect x="94" y="583" width="170" height="34" rx="11" fill="#44563A"/><path d="M99 545v46m160-46v46" stroke-width="7"/><path d="M89 539h31m123 0h31" stroke="#283E2A" stroke-width="14"/><rect x="150" y="420" width="54" height="30" rx="7" fill="#3D5339"/>
+    <ellipse cx="463" cy="715" rx="62" ry="12" fill="#7E8666"/><path d="M463 618v85" stroke-width="17"/><rect x="396" y="456" width="136" height="137" rx="18" fill="#2C4330"/><path d="M417 471v104m23-104v104m23-104v104m23-104v104m23-104v104" stroke-opacity=".25" stroke-width="2"/><rect x="380" y="583" width="170" height="34" rx="11" fill="#44563A"/><path d="M385 545v46m160-46v46" stroke-width="7"/><path d="M375 539h31m123 0h31" stroke="#283E2A" stroke-width="14"/><rect x="436" y="420" width="54" height="30" rx="7" fill="#3D5339"/>
+  </g>
+  <path d="M32 40h576M32 52h576" stroke="#BAB595" stroke-opacity=".2"/>
+  <path d="M0 0h640v800H0z" fill="#12221A" fill-opacity=".15"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+  <title>Placeholder ilustrado de barba e cuidado masculino</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#4F604D"/><stop offset="1" stop-color="#283E30"/></linearGradient></defs>
+  <path d="M0 0h600v600H0z" fill="url(#bg)"/>
+  <circle cx="302" cy="261" r="192" stroke="#C5C69F" stroke-opacity=".16"/>
+  <path d="M103 600c19-108 59-151 139-163h109c81 23 120 72 137 163" fill="#1F3627"/>
+  <path d="M241 353v87l54 42 54-43v-86" fill="#9EA680"/>
+  <path d="M191 221c-1-92 193-112 211-15l-5 102c-7 64-65 103-101 103-49-1-98-48-101-104z" fill="#BBC09A"/>
+  <path d="M196 246c-30-17-45 40-12 67l15 4m198-72c30-13 37 36 11 61l-12 8" fill="#A0AA82"/>
+  <path d="M193 240c-43-94 11-147 81-151 83-15 161 41 126 148l-23-59c-46 15-83-7-121 12l-45 9z" fill="#223A29"/>
+  <path d="M214 152c37-34 109-47 157-8" stroke="#4F6C4C" stroke-width="5" stroke-linecap="round"/>
+  <path d="m222 260 43-4m63 0 43 7m-72 11-10 37 19 2" stroke="#6C7D59" stroke-width="4" stroke-linecap="round"/>
+  <path d="m203 285 29 42 32-8 31 15 32-15 39 8 31-48-5 65c-2 45-66 90-96 101-36-12-89-50-94-92z" fill="#28432F"/>
+  <path d="m262 345 32 10 32-10m-85 12 4 29m25-17 3 34m22-36v48m25-46-3 34m31-46-4 29" stroke="#556E4D" stroke-width="3" stroke-linecap="round"/>
+  <path d="m235 438 60 44 61-43 19 33-80 58-81-57" fill="#74896A"/>
+  <path d="M0 0h600v600H0z" fill="#132F20" fill-opacity=".14"/>
+</svg>

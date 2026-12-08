@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151B17">
+  <meta name="description" content="Imperium Cuts & Craft: corte, barba e cuidado em cada detalhe. Conheça esta demonstração de site para barbearia, criada pelo Studio Code João.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Imperium Cuts & Craft — O clássico, feito pra você.">
+  <meta property="og:description" content="Uma demonstração de presença digital para barbearias. Design elegante, serviços claros e WhatsApp a um clique. Por Studio Code João.">
+  <title>Imperium Cuts &amp; Craft — Corte, barba &amp; personalidade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151B17'/%3E%3Crect x='7' y='7' width='50' height='50' rx='25' fill='none' stroke='%23D4BC8E'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='43' fill='%23D4BC8E'%3EI%3C/text%3E%3C/svg%3E">
+
+  <!--
+    IMPERIUM CUTS & CRAFT · PROJETO DEMONSTRATIVO
+    Autoria: João Victor Perini Lima / Studio Code João.
+
+    EDIÇÃO RÁPIDA
+    1. WhatsApp e modo de demonstração: procure CONFIGURACAO ao final.
+       O número atual é do desenvolvedor, NÃO de uma barbearia real.
+    2. Serviços/preços: procure SERVICOS EDITAVEIS no HTML.
+    3. Fotos: procure FOTO HERO ou FOTO GALERIA. Troque o src .svg pelo
+       arquivo .webp real na pasta imagens e atualize o alt e a legenda.
+    4. Endereço/horários: procure INFORMACOES EDITAVEIS no HTML.
+    5. Publicação e integração ao portfólio: leia README.md.
+
+    Sem fontes externas, bibliotecas, rastreadores ou build.
+    As ilustrações SVG locais são placeholders originais, não fotos reais.
+  -->
+  <style>
+    /* 01 · Identidade e base ----------------------------------------- */
+    :root {
+      color-scheme: dark;
+      --bg: #151B17;
+      --surface: #1B231D;
+      --surface-light: #222C24;
+      --border: #344036;
+      --cream: #F0EDE3;
+      --muted: #AEB5A9;
+      --brass: #D4BC8E;
+      --paper: #E7E3D7;
+      --paper-muted: #53614D;
+      --ink: #243025;
+      --container: 1160px;
+      --header-height: 84px;
+      --ease: 180ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 24px); }
+    body { margin: 0; background: var(--bg); color: var(--cream); font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    body:has(dialog[open]) { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img, svg { display: block; max-width: 100%; }
+    img { width: 100%; height: auto; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.045em; line-height: 1.08; }
+    h2 { font-size: clamp(36px, 4vw, 54px); }
+    h3 { font-size: 19px; font-weight: 500; line-height: 1.3; letter-spacing: -0.025em; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 5px; }
+    ::selection { background: var(--brass); color: var(--bg); }
+    .container { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; }
+    .section { padding-block: 92px; }
+    .icon { width: 21px; height: 21px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; color: var(--brass); font-size: 10px; font-weight: 500; line-height: 1.5; letter-spacing: 0.17em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: currentColor; }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin-bottom: 36px; }
+    .section-heading > p { max-width: 290px; padding-bottom: 4px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 14px 20px; border: 1px solid transparent; border-radius: 3px; font-size: 12px; font-weight: 600; line-height: 1.4; text-align: center; transition: background var(--ease), border-color var(--ease), transform var(--ease); }
+    .btn-primary { background: var(--brass); color: var(--bg); }
+    .btn-primary:hover { background: #E3CEA6; transform: translateY(-2px); }
+    .btn-outline { border-color: var(--border); background: transparent; color: var(--cream); }
+    .btn-outline:hover { background: var(--surface-light); border-color: var(--brass); }
+    .btn .icon { width: 18px; height: 18px; }
+    .text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 12px; font-weight: 500; }
+    .text-link:hover { color: var(--brass); }
+    .text-link .icon { width: 16px; height: 16px; transition: transform var(--ease); }
+    .text-link:hover .icon { transform: translate(2px, -2px); }
+    .skip-link { position: fixed; z-index: 100; top: 8px; left: 16px; padding: 10px 18px; background: var(--brass); color: var(--bg); transform: translateY(-180%); }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* 02 · Aviso do modelo e navegação ------------------------------- */
+    .demo-strip { padding: 7px 20px; border-bottom: 1px solid var(--border); background: #111612; color: var(--muted); font-size: 9px; line-height: 1.6; text-align: center; letter-spacing: 0.04em; }
+    .demo-strip a { display: inline-block; margin-left: 7px; color: var(--brass); text-decoration: underline; text-underline-offset: 3px; }
+    .site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); background: rgba(21, 27, 23, 0.98); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: var(--header-height); }
+    .brand { display: inline-flex; align-items: center; gap: 13px; flex-shrink: 0; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--brass); border-radius: 50%; color: var(--brass); font: 31px/1 Georgia, serif; }
+    .brand-name { display: block; font-family: Georgia, serif; font-size: 20px; line-height: 1; letter-spacing: 0.11em; }
+    .brand-name small { display: block; margin-top: 8px; color: var(--muted); font-family: "Segoe UI", Arial, sans-serif; font-size: 7px; line-height: 1; letter-spacing: 0.32em; }
+    .main-nav { display: flex; align-items: center; gap: 30px; }
+    .nav-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 11px; transition: color var(--ease); }
+    .nav-link:hover { color: var(--cream); }
+    .header-cta { min-height: 40px; padding: 10px 15px; font-size: 10px; }
+    .header-cta .icon { width: 15px; height: 15px; }
+    .menu-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 3px; background: transparent; color: var(--cream); }
+    .menu-toggle .close-icon { display: none; }
+    .menu-toggle[aria-expanded="true"] .menu-icon { display: none; }
+    .menu-toggle[aria-expanded="true"] .close-icon { display: block; }
+
+    /* 03 · Apresentação ---------------------------------------------- */
+    .hero { padding-top: 55px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 75px; padding-bottom: 54px; }
+    .hero .eyebrow { font-size: 9px; letter-spacing: 0.14em; margin-bottom: 27px; }
+    .hero h1 { font-size: clamp(63px, 6.9vw, 92px); line-height: 1.04; }
+    .hero h1 em { color: var(--brass); font-weight: 400; }
+    .hero-description { max-width: 345px; margin-top: 25px; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 23px; margin-top: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 7px; margin-top: 18px; color: var(--muted); font-size: 10px; }
+    .hero-note .icon { width: 13px; height: 13px; color: var(--brass); }
+    .hero-visual { position: relative; min-width: 0; padding: 0 18px 18px 0; }
+    .hero-visual::after { content: ""; position: absolute; z-index: -1; inset: 20px 0 0 20px; border: 1px solid #52604A; }
+    .hero-photo { position: relative; overflow: hidden; aspect-ratio: 1 / 1.09; background: #283129; }
+    .hero-photo > img { height: 100%; object-fit: cover; }
+    .hero-caption { position: absolute; bottom: 40px; left: 25px; right: 43px; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; color: #F6EEDD; pointer-events: none; }
+    .hero-caption strong { display: block; font-family: Georgia, serif; font-size: 22px; font-weight: 400; line-height: 1.3; }
+    .hero-caption small { display: block; margin-top: 6px; font-size: 8px; letter-spacing: 0.13em; text-transform: uppercase; }
+    .hero-caption .icon { width: 22px; height: 22px; }
+    .media-credit { position: absolute; top: 12px; left: 12px; padding: 5px 8px; border: 1px solid rgba(240, 237, 227, 0.16); background: rgba(17, 24, 18, 0.8); color: #D8DECF; font: 8px/1.5 Consolas, monospace; }
+    .hero-seal { position: absolute; top: 25px; right: -19px; display: grid; place-items: center; width: 90px; height: 90px; border: 1px solid var(--brass); border-radius: 50%; background: var(--bg); color: var(--brass); transform: rotate(12deg); }
+    .hero-seal::after { content: ""; position: absolute; inset: 5px; border: 1px solid #655E45; border-radius: 50%; }
+    .hero-seal span { position: relative; z-index: 1; font-family: Georgia, serif; font-size: 20px; font-style: italic; line-height: 1.05; text-align: center; }
+    .hero-seal small { display: block; margin-top: 5px; font: 6px/1.4 "Segoe UI", sans-serif; letter-spacing: 0.16em; }
+    .hero-bottom { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
+    .hero-feature { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 22px 18px; }
+    .hero-feature + .hero-feature { border-left: 1px solid var(--border); }
+    .hero-feature .icon { width: 22px; height: 22px; color: var(--brass); }
+    .hero-feature strong { display: block; font-size: 11px; font-weight: 500; }
+    .hero-feature small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
+    .image-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 24px; color: var(--muted); background: #242D25; text-align: center; font-size: 12px; }
+    .image-fallback .icon { width: 30px; height: 30px; color: var(--brass); }
+
+    /* 04 · Serviços ------------------------------------------------- */
+    .services { border-block: 1px solid var(--border); background: #111713; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .service-card { display: flex; flex-direction: column; min-width: 0; padding: 25px 23px 17px; border: 1px solid var(--border); background: var(--surface); transition: border-color var(--ease), transform var(--ease); }
+    .service-card:hover { border-color: #807356; transform: translateY(-3px); }
+    .service-card.featured { border-color: #7D7154; background: #242C22; }
+    .service-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 27px; }
+    .service-top > .icon { width: 28px; height: 28px; color: var(--brass); }
+    .service-number { color: var(--muted); font: 9px/1.5 Consolas, monospace; }
+    .service-label { padding: 3px 5px; border: 1px solid #6B634A; color: var(--brass); font-size: 7px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .service-card > p { margin: 12px 0 24px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .service-price { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-bottom: 16px; }
+    .service-price strong { font-family: Georgia, serif; font-size: 32px; font-weight: 400; line-height: 1.2; letter-spacing: -0.035em; }
+    .service-price strong small { margin-right: 4px; color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 11px; }
+    .service-price > span { color: var(--muted); font-size: 9px; }
+    .service-action { justify-content: space-between; width: 100%; padding-top: 8px; border-top: 1px solid var(--border); color: var(--brass); font-size: 11px; }
+    .service-note { display: flex; align-items: flex-start; gap: 7px; margin-top: 23px; color: var(--muted); font-size: 10px; }
+    .service-note .icon { width: 14px; height: 14px; margin-top: 2px; }
+
+    /* 05 · Galeria com espaços de foto ------------------------------- */
+    .gallery-grid { display: grid; grid-template-columns: 1.13fr 1fr 1fr; grid-template-rows: 210px 210px; gap: 18px; }
+    .gallery-card { position: relative; overflow: hidden; background: #263127; }
+    .gallery-card:first-child { grid-row: 1 / 3; }
+    .gallery-card:last-child { grid-column: 2 / 4; }
+    .gallery-card > img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+    .gallery-card:hover > img { transform: scale(1.025); }
+    .gallery-card::after { content: ""; position: absolute; inset: 45% 0 0; pointer-events: none; background: linear-gradient(transparent, rgba(9, 16, 11, 0.8)); }
+    .gallery-card figcaption { position: absolute; z-index: 1; inset: auto 18px 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .gallery-card figcaption strong { display: block; color: #F2EFE5; font-family: Georgia, serif; font-size: 21px; font-weight: 400; line-height: 1.2; }
+    .gallery-card figcaption small { display: block; margin-top: 5px; color: #C9D0C0; font: 8px/1.5 Consolas, monospace; }
+    .gallery-card figcaption > span { color: var(--brass); font: 10px/1.4 Consolas, monospace; }
+    .gallery-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 26px; }
+    .gallery-foot > p { max-width: 430px; color: var(--muted); font-size: 11px; }
+    .gallery-foot .text-link { color: var(--brass); white-space: nowrap; }
+
+    /* 06 · Horários e localização ----------------------------------- */
+    .visit { border-block: 1px solid #C6CEBD; background: var(--paper); color: var(--ink); }
+    .visit .eyebrow { color: var(--paper-muted); }
+    .visit .section-heading > p { color: var(--paper-muted); }
+    .visit-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 55px; align-items: stretch; }
+    .hours-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+    .hours-heading .icon { width: 18px; height: 18px; color: #68765B; }
+    .hours-list { margin: 0; border-top: 1px solid #C6CBBB; }
+    .hours-list > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 14px; border-bottom: 1px solid #C6CBBB; font-size: 12px; }
+    .hours-list dt, .hours-list dd { margin: 0; }
+    .hours-list dd { font-weight: 500; white-space: nowrap; }
+    .hours-list .closed { color: var(--paper-muted); font-weight: 400; }
+    .hours-note { margin-top: 16px; color: var(--paper-muted); font-size: 10px; }
+    .visit-contact { display: flex; align-items: center; gap: 12px; margin-top: 29px; padding-top: 22px; border-top: 1px solid #C6CBBB; }
+    .visit-contact > .icon { width: 26px; height: 26px; color: #536745; }
+    .visit-contact strong { display: block; font-size: 12px; font-weight: 600; }
+    .visit-contact span { display: block; margin-top: 1px; color: var(--paper-muted); font-size: 10px; }
+    .visit-contact .text-link { margin-left: auto; color: var(--ink); font-size: 11px; }
+    .location-card { position: relative; display: flex; align-items: center; overflow: hidden; min-height: 335px; padding: 36px; border: 1px solid #BFC6B4; background: #D4DACA; }
+    .map-art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.46; }
+    .address-card { position: relative; width: min(100%, 285px); padding: 26px; border: 1px solid #D6DACB; background: #F1EFE4; box-shadow: 0 12px 30px rgba(37, 51, 33, 0.07); }
+    .address-label { display: flex; align-items: center; gap: 7px; margin-bottom: 20px; color: var(--paper-muted); font-size: 8px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; }
+    .address-label .icon { width: 15px; height: 15px; }
+    .address-card h3 { font-family: Georgia, serif; font-size: 25px; font-weight: 400; }
+    .address-card address { margin-top: 10px; color: var(--paper-muted); font-size: 12px; font-style: normal; line-height: 1.9; }
+    .address-card .text-link { margin-top: 13px; color: #354A2D; font-size: 11px; }
+    .visit :focus-visible { outline-color: #405D33; }
+    .inline-notice { margin-top: 18px; padding: 14px 16px; border: 1px solid #A2B092; color: #3C5034; font-size: 12px; }
+
+    /* 07 · Chamada final e rodapé ----------------------------------- */
+    .final-cta { display: flex; align-items: center; justify-content: space-between; gap: 45px; padding-block: 63px; }
+    .final-cta h2 { font-size: clamp(32px, 3.7vw, 47px); }
+    .final-cta h2 em { color: var(--brass); font-weight: 400; }
+    .final-cta p { margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .final-cta .btn { flex-shrink: 0; }
+    .site-footer { border-top: 1px solid var(--border); padding-block: 32px 20px; }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-bottom: 26px; }
+    .footer-top > p { color: var(--muted); font-size: 11px; text-align: right; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 17px; border-top: 1px solid var(--border); color: var(--muted); font-size: 9px; }
+    .footer-bottom a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+    .footer-bottom a:hover { color: var(--brass); }
+    .footer-bottom a .icon { width: 12px; height: 12px; }
+    .no-js { padding: 18px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; text-align: center; }
+
+    /* 08 · Confirmação transparente de demonstração ----------------- */
+    .booking-dialog { position: fixed; width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 33px; overflow-y: auto; border: 1px solid #6E654E; border-radius: 6px; background: var(--surface); color: var(--cream); box-shadow: 0 24px 100px rgba(0, 0, 0, 0.4); }
+    .booking-dialog::backdrop { background: rgba(8, 13, 9, 0.82); }
+    .dialog-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); }
+    .dialog-close:hover { color: var(--brass); }
+    .booking-dialog .eyebrow { margin: 10px 0 22px; font-size: 8px; }
+    .booking-dialog h2 { font-size: 32px; padding-right: 12px; }
+    .booking-dialog > p { margin-top: 18px; color: var(--muted); font-size: 13px; }
+    .booking-dialog .selection { padding: 12px 14px; border: 1px solid var(--border); color: var(--brass); font-size: 12px; }
+    .booking-dialog .btn { width: 100%; margin-top: 24px; }
+    .booking-dialog > small { display: block; margin-top: 15px; color: var(--muted); font-size: 10px; text-align: center; }
+    .booking-dialog .demo-hint { color: var(--cream); }
+
+    /* 09 · Responsividade ------------------------------------------- */
+    @media (max-width: 1050px) {
+      .hero-grid { gap: 44px; }
+      .hero h1 { font-size: clamp(60px, 7.5vw, 80px); }
+      .hero-actions { gap: 14px; }
+      .hero-actions .btn { padding-inline: 15px; font-size: 11px; }
+      .hero-seal { right: -10px; width: 77px; height: 77px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .service-card { padding: 27px; }
+      .service-card > p { max-width: 250px; }
+      .visit-grid { gap: 32px; }
+      .location-card { padding: 25px; }
+    }
+    @media (max-width: 760px) {
+      :root { --header-height: 74px; }
+      .container { width: calc(100% - 40px); }
+      .section { padding-block: 65px; }
+      .demo-strip { font-size: 8px; }
+      .header-inner { flex-wrap: wrap; gap: 0; }
+      .brand-mark { width: 36px; height: 36px; font-size: 27px; }
+      .brand-name { font-size: 17px; }
+      .brand-name small { font-size: 6px; }
+      .main-nav { order: 3; justify-content: center; flex-wrap: wrap; width: 100%; gap: 8px 25px; padding-bottom: 14px; }
+      .js .main-nav { position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 12px 20px 20px; border-bottom: 1px solid var(--border); background: var(--bg); box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15); }
+      .js .main-nav.is-open { display: flex; }
+      .js .nav-link { min-height: 48px; padding-inline: 8px; border-bottom: 1px solid var(--border); font-size: 13px; }
+      .js .header-cta { margin-top: 15px; min-height: 46px; font-size: 12px; }
+      .js .menu-toggle { display: flex; }
+      html:not(.js) .site-header { position: static; }
+      .hero { padding-top: 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; padding-bottom: 35px; }
+      .hero-content { max-width: 550px; }
+      .hero h1 { font-size: clamp(62px, 11vw, 85px); }
+      .hero-description { max-width: 420px; }
+      .hero-actions { gap: 24px; }
+      .hero-actions .btn { font-size: 12px; padding-inline: 20px; }
+      .hero-visual { width: min(100% - 10px, 520px); margin-inline: auto; padding-right: 15px; padding-bottom: 15px; }
+      .hero-photo { aspect-ratio: 1.18 / 1; }
+      .hero-photo > img { object-position: center 55%; }
+      .hero-seal { right: -10px; top: 22px; width: 82px; height: 82px; }
+      .hero-feature { justify-content: flex-start; align-items: flex-start; gap: 9px; padding: 20px 12px; }
+      .hero-feature:first-child { padding-left: 0; }
+      .hero-feature:last-child { padding-right: 0; }
+      .hero-feature .icon { width: 19px; height: 19px; }
+      .hero-feature strong { font-size: 10px; }
+      .hero-feature small { font-size: 8px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 21px; margin-bottom: 30px; }
+      .section-heading > p { max-width: 420px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 14px; }
+      .gallery-card { aspect-ratio: 1 / 1; }
+      .gallery-card:first-child, .gallery-card:last-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1.75 / 1; }
+      .gallery-card:first-child > img { object-position: center 58%; }
+      .gallery-foot { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .visit-grid { grid-template-columns: 1fr; gap: 30px; }
+      .location-card { min-height: 310px; padding: 32px; }
+      .visit-contact { margin-top: 23px; }
+      .final-cta { padding-block: 49px; gap: 25px; }
+      .final-cta h2 { font-size: 35px; }
+      .final-cta .btn { font-size: 11px; padding-inline: 15px; }
+    }
+    @media (max-width: 480px) {
+      .demo-strip { padding: 7px 12px; font-size: 7px; }
+      .demo-strip a { margin-left: 4px; }
+      .hero .eyebrow { font-size: 8px; margin-bottom: 23px; letter-spacing: 0.1em; }
+      .hero h1 { font-size: clamp(57px, 15vw, 72px); }
+      .hero-description { margin-top: 22px; font-size: 13px; }
+      .hero-actions { gap: 8px; margin-top: 25px; }
+      .hero-actions > .btn { width: 100%; }
+      .hero-actions > .text-link { justify-content: flex-start; min-height: 42px; }
+      .hero-note { margin-top: 10px; font-size: 9px; }
+      .hero-caption { bottom: 33px; left: 19px; right: 35px; }
+      .hero-caption strong { font-size: 20px; }
+      .hero-caption small { font-size: 7px; }
+      .hero-seal { top: 15px; width: 70px; height: 70px; }
+      .hero-seal span { font-size: 17px; }
+      .hero-seal small { font-size: 5px; }
+      .hero-bottom { grid-template-columns: 1fr; }
+      .hero-feature { align-items: center; justify-content: flex-start; padding: 14px 0; }
+      .hero-feature + .hero-feature { border-left: 0; border-top: 1px solid var(--border); }
+      .hero-feature strong { font-size: 11px; }
+      .hero-feature small { font-size: 9px; margin-top: 1px; }
+      h2 { font-size: 36px; }
+      .section-heading > p { font-size: 12px; }
+      .eyebrow { font-size: 8px; }
+      .service-grid { grid-template-columns: 1fr; gap: 14px; }
+      .service-card { padding: 25px 25px 16px; }
+      .service-card > p { max-width: none; margin-bottom: 20px; }
+      .service-top { margin-bottom: 23px; }
+      .service-note { font-size: 9px; }
+      .gallery-grid { gap: 12px; }
+      .gallery-card figcaption { inset: auto 12px 12px; gap: 6px; }
+      .gallery-card figcaption strong { font-size: 17px; }
+      .gallery-card figcaption small { font-size: 6px; }
+      .gallery-card figcaption > span { font-size: 8px; }
+      .media-credit { font-size: 6px; padding: 4px 6px; top: 9px; left: 9px; }
+      .location-card { padding: 22px; min-height: 310px; }
+      .address-card { padding: 25px; }
+      .hours-list > div { gap: 14px; font-size: 11px; }
+      .visit-contact { gap: 10px; }
+      .visit-contact .text-link { gap: 6px; font-size: 10px; }
+      .visit-contact > .icon { width: 21px; height: 21px; }
+      .final-cta { align-items: flex-start; flex-direction: column; }
+      .final-cta .btn { width: 100%; }
+      .footer-top { align-items: flex-start; flex-direction: column; gap: 20px; }
+      .footer-top > p { text-align: left; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .booking-dialog { padding: 29px 24px; }
+      .booking-dialog h2 { font-size: 30px; }
+      .booking-dialog .btn { padding-inline: 12px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <!-- Símbolos vetoriais locais. Nenhuma biblioteca de ícones é baixada. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 13M8 16 20 3m-6 7 6-7"/></symbol>
+      <symbol id="i-beard" viewBox="0 0 24 24"><path d="M5 5v7c0 5 7 9 7 9s7-4 7-9V5M8 10l4 2 4-2M8 14l4 2 4-2M9 5h6"/></symbol>
+      <symbol id="i-combo" viewBox="0 0 24 24"><path d="m4 19 14-14 3 3L7 22zm8-8-2-2M5 2v7m-3-4h6M17 17v5m-2-3h5"/></symbol>
+      <symbol id="i-razor" viewBox="0 0 24 24"><path d="m5 4 15 3-2 6-11-2-2-7ZM7 11l-3 8c-.8 2 1 3 2 1l4-8m1-6 7 1.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 6-7 11-7 11S5 16 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.5-4.8a8.5 8.5 0 1 1 16-4.1Z"/><path d="m8.1 7.5 1.3-.1 1.1 2.5-1 1c.7 1.5 1.7 2.5 3.3 3.2l1-1 2.5 1.2-.2 1.3c-.1.9-1.1 1.4-2 1.2-4.1-.7-7.3-3.9-8-7.5-.1-.8.9-1.7 2-1.8Z"/></symbol>
+    </defs>
+  </svg>
+
+  <aside class="demo-strip" id="demo-info" data-demo-only>
+    Projeto demonstrativo · Sem agendamentos reais.
+    <a href="https://studiocodejoao.vercel.app" target="_blank" rel="noopener noreferrer">Feito pelo Studio Code João ↗</a>
+  </aside>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span class="brand-name">IMPERIUM<small>CUTS &amp; CRAFT</small></span>
+      </a>
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <a class="nav-link" href="#servicos">Serviços</a>
+        <a class="nav-link" href="#galeria">O espaço</a>
+        <a class="nav-link" href="#visite">Visite a Imperium</a>
+        <a class="btn btn-primary header-cta" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info">Agendar horário <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg class="icon menu-icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">Barbearia · Cuidado em cada detalhe</p>
+            <h1 id="hero-title">O clássico,<br>feito pra<br><em>você.</em></h1>
+            <p class="hero-description">Cortes com personalidade. Barba no capricho.<br>Na Imperium Cuts &amp; Craft, seu estilo encontra o cuidado que merece.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar pelo WhatsApp<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="text-link" href="#servicos">Conhecer serviços <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            </div>
+            <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Seu horário, sem complicação.</p>
+          </div>
+          <figure class="hero-visual">
+            <div class="hero-photo" data-media>
+              <div class="image-fallback" hidden><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Espaço reservado para a foto do ambiente.</span></div>
+              <!-- FOTO HERO: substitua src por ./imagens/hero.webp e descreva
+                   a foto real no alt. Remova o selo "Ilustração" ao trocar. -->
+              <img src="./imagens/hero.svg" alt="Ilustração de exemplo: cadeira de barbeiro em um ambiente verde-escuro com espelho e luz quente" width="640" height="700" fetchpriority="high" decoding="async" data-photo>
+              <span class="media-credit" data-photo-placeholder>Ilustração · hero.webp</span>
+            </div>
+            <figcaption class="hero-caption"><div><strong>A sua melhor versão.<br>Sem perder a essência.</strong><small>Corte · Barba · Personalidade</small></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></figcaption>
+            <div class="hero-seal" aria-hidden="true"><span>Cuts &amp;<br>Craft<small>FEITO COM CUIDADO</small></span></div>
+          </figure>
+        </div>
+        <div class="hero-bottom" aria-label="A experiência Imperium">
+          <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg><div><strong>Técnica &amp; personalidade</strong><small>O corte que combina com você.</small></div></div>
+          <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-razor"/></svg><div><strong>O detalhe faz a diferença</strong><small>Cuidado do início ao acabamento.</small></div></div>
+          <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><strong>Seu tempo importa</strong><small>Atendimento com hora marcada.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / Escolha seu cuidado</p><h2 id="services-title">O estilo é seu.<br>O capricho é nosso.</h2></div>
+          <p>Do clássico ao atual, sem complicar.<br>Escolha o serviço e fale com a gente.</p>
+        </div>
+        <!-- SERVICOS EDITAVEIS: altere título, descrição, preço e duração
+             diretamente no card. O resumo do WhatsApp usa esses textos. -->
+        <div class="service-grid">
+          <article class="service-card" data-service>
+            <div class="service-top"><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg><span class="service-number" aria-hidden="true">01</span></div>
+            <h3 data-service-title>Corte masculino</h3><p>Na tesoura, na máquina ou no degradê. Seu estilo, bem definido.</p>
+            <div class="service-price"><strong data-service-price><small>R$</small>45</strong><span>40 min · estimativa</span></div>
+            <a class="text-link service-action" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info" aria-label="Agendar — Corte masculino">Agendar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card" data-service>
+            <div class="service-top"><svg class="icon" aria-hidden="true"><use href="#i-beard"/></svg><span class="service-number" aria-hidden="true">02</span></div>
+            <h3 data-service-title>Barba na régua</h3><p>Desenho, alinhamento e toalha quente. Um ritual de cuidado.</p>
+            <div class="service-price"><strong data-service-price><small>R$</small>35</strong><span>30 min · estimativa</span></div>
+            <a class="text-link service-action" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info" aria-label="Agendar — Barba na régua">Agendar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card featured" data-service>
+            <div class="service-top"><svg class="icon" aria-hidden="true"><use href="#i-combo"/></svg><span class="service-label">Experiência completa</span></div>
+            <h3 data-service-title>Combo corte + barba</h3><p>A dupla que funciona. Visual renovado, do corte ao último detalhe.</p>
+            <div class="service-price"><strong data-service-price><small>R$</small>70</strong><span>60 min · estimativa</span></div>
+            <a class="text-link service-action" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info" aria-label="Agendar — Combo corte e barba">Agendar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card" data-service>
+            <div class="service-top"><svg class="icon" aria-hidden="true"><use href="#i-razor"/></svg><span class="service-number" aria-hidden="true">04</span></div>
+            <h3 data-service-title>Acabamento</h3><p>Pezinho e contornos alinhados para manter o visual em dia.</p>
+            <div class="service-price"><strong data-service-price><small>R$</small>20</strong><span>15 min · estimativa</span></div>
+            <a class="text-link service-action" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info" aria-label="Agendar — Acabamento">Agendar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+        <p class="service-note" data-demo-only><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Valores e durações ilustrativos. Este modelo não realiza reservas nem representa um estabelecimento em funcionamento.</p>
+      </div>
+    </section>
+
+    <section class="section" id="galeria" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / Atmosfera &amp; identidade</p><h2 id="gallery-title">Um espaço à altura<br>do seu estilo.</h2></div>
+          <p>Da primeira impressão ao acabamento.<br>Os detalhes contam a nossa história.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card" data-media>
+            <div class="image-fallback" hidden><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Adicione uma foto do ambiente.</span></div>
+            <!-- FOTO GALERIA 01: use ./imagens/ambiente.webp no src, atualize o
+                 alt e troque a legenda "Substitua..." pela descrição real. -->
+            <img src="./imagens/ambiente.svg" alt="Placeholder ilustrado de um ambiente de barbearia; substitua por uma foto real do espaço" width="640" height="800" loading="lazy" decoding="async" data-photo>
+            <figcaption><div><strong>Nosso espaço</strong><small data-photo-placeholder>Substitua por ambiente.webp</small></div><span aria-hidden="true">01</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-media>
+            <div class="image-fallback" hidden><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Adicione uma foto de um corte.</span></div>
+            <!-- FOTO GALERIA 02: use ./imagens/corte.webp e atualize o alt. -->
+            <img src="./imagens/corte.svg" alt="Placeholder ilustrado de corte masculino em degradê; substitua por uma foto real autorizada" width="600" height="600" loading="lazy" decoding="async" data-photo>
+            <figcaption><div><strong>Corte &amp; estilo</strong><small data-photo-placeholder>Substitua por corte.webp</small></div><span aria-hidden="true">02</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-media>
+            <div class="image-fallback" hidden><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Adicione uma foto de barba.</span></div>
+            <!-- FOTO GALERIA 03: use ./imagens/barba.webp e atualize o alt. -->
+            <img src="./imagens/barba.svg" alt="Placeholder ilustrado de barba e cuidados; substitua por uma foto real autorizada" width="600" height="600" loading="lazy" decoding="async" data-photo>
+            <figcaption><div><strong>Barba &amp; cuidado</strong><small data-photo-placeholder>Substitua por barba.webp</small></div><span aria-hidden="true">03</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-media>
+            <div class="image-fallback" hidden><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Adicione uma foto do acabamento.</span></div>
+            <!-- FOTO GALERIA 04: use ./imagens/acabamento.webp e atualize o alt. -->
+            <img src="./imagens/acabamento.svg" alt="Placeholder ilustrado de tesoura, pente e navalha; substitua por uma foto real dos detalhes do trabalho" width="1000" height="400" loading="lazy" decoding="async" data-photo>
+            <figcaption><div><strong>Precisão nos detalhes</strong><small data-photo-placeholder>Substitua por acabamento.webp</small></div><span aria-hidden="true">04</span></figcaption>
+          </figure>
+        </div>
+        <div class="gallery-foot"><p data-demo-only>Espaços de foto demonstrativos. Todas as ilustrações podem ser trocadas pelas imagens reais da sua barbearia.</p><a class="text-link" href="#visite">Encontre seu próximo horário <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visite" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">03 / A cadeira está te esperando</p><h2 id="visit-title">Seu próximo visual<br>começa aqui.</h2></div><p>Escolha um horário e fale pelo WhatsApp.<br>Simples assim.</p></div>
+        <div class="visit-grid">
+          <div>
+            <!-- INFORMACOES EDITAVEIS: horários de exemplo. Substitua abaixo
+                 pelos dias/horários reais, sem esquecer o aviso do modo demo. -->
+            <h3 class="hours-heading"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Horários de funcionamento</h3>
+            <dl class="hours-list">
+              <div><dt>Terça a sexta-feira</dt><dd>09h às 20h</dd></div>
+              <div><dt>Sábado</dt><dd>09h às 18h</dd></div>
+              <div><dt>Domingo e segunda</dt><dd class="closed">Fechado</dd></div>
+            </dl>
+            <p class="hours-note" data-demo-only>Horários ilustrativos · Nenhuma agenda real está vinculada a este site.</p>
+            <div class="visit-contact"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><div><strong>Vamos conversar?</strong><span data-contact-label>Contato da demonstração com João</span></div><a class="text-link" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info">Chamar agora <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </div>
+          <div class="location-card">
+            <!-- Mapa puramente ilustrativo: não aponta para um comércio real. -->
+            <svg class="map-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="400" fill="#C4CFB9"/><path d="M-20 125 650 45M70-40l130 500m150-500 130 500M-30 300l670-85" fill="none" stroke="#E8EBDD" stroke-width="26"/><path d="m490 0-45 400M0 370l600-75" fill="none" stroke="#DFE5D3" stroke-width="12"/><g fill="#AEC09F"><rect x="228" y="155" width="88" height="66" rx="4" transform="rotate(-8 228 155)"/><rect x="497" y="113" width="66" height="62" rx="4"/><circle cx="362" cy="341" r="34"/><circle cx="61" cy="215" r="24"/></g><path d="M453 193c0 27-30 48-30 48s-30-21-30-48a30 30 0 1 1 60 0Z" fill="#718661"/><circle cx="423" cy="191" r="10" fill="#DEE5D4"/></svg>
+            <div class="address-card">
+              <p class="address-label"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-address-label>Endereço ilustrativo</span></p>
+              <h3>Imperium Cuts &amp; Craft</h3>
+              <!-- INFORMACOES EDITAVEIS: endereço de exemplo. Altere as duas
+                   linhas abaixo e, no JS, preencha mapsUrl com o link real. -->
+              <address>Rua Exemplo, 123<br>Seu bairro · Sua cidade — UF</address>
+              <a class="text-link" href="#location-notice" data-route>Como chegar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <p class="inline-notice" id="location-notice" role="status" tabindex="-1" hidden>Esta é uma demonstração. Nenhum endereço real foi cadastrado para a Imperium Cuts &amp; Craft.</p>
+      </div>
+    </section>
+
+    <section class="container final-cta" aria-labelledby="cta-title">
+      <div><h2 id="cta-title">Um bom corte muda o dia.<br><em>O próximo é o seu.</em></h2><p>Escolha o serviço. A gente cuida dos detalhes.</p></div>
+      <a class="btn btn-primary" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer" data-whatsapp aria-describedby="demo-info"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Reservar meu horário<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container">
+    <div class="footer-top"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">I</span><span class="brand-name">IMPERIUM<small>CUTS &amp; CRAFT</small></span></a><p>Clássico na essência.<br>Seu na personalidade.</p></div>
+    <div class="footer-bottom"><p>© <span id="current-year">2026</span> Imperium Cuts &amp; Craft. <span data-demo-only>Projeto demonstrativo · Informações ilustrativas.</span></p><a href="https://studiocodejoao.vercel.app" target="_blank" rel="noopener noreferrer">Design &amp; código por Studio Code João<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div></footer>
+
+  <!-- Modal nativo: deixa claro que nenhum horário será reservado. -->
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <button class="dialog-close" type="button" aria-label="Fechar demonstração" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <p class="eyebrow">Você está em um projeto modelo</p>
+    <h2 id="dialog-title">Gostou da<br>experiência?</h2>
+    <p class="selection" id="service-selection" hidden></p>
+    <p id="dialog-description">Este site demonstra como sua barbearia pode aparecer na internet. O WhatsApp é do <span class="demo-hint">João, do Studio Code João</span>, criador deste projeto. <strong>Nenhum horário será reservado.</strong></p>
+    <a class="btn btn-primary" id="dialog-whatsapp" href="https://wa.me/5511985093865?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Imperium%20e%20quero%20um%20site%20assim.%20N%C3%A3o%20%C3%A9%20um%20agendamento%20real." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero um site assim<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <small>Contato da demonstração: (11) 98509-3865</small>
+  </dialog>
+  <noscript><p class="no-js">Este é um site demonstrativo. Sem JavaScript, os botões abrem o WhatsApp do Studio Code João com uma mensagem de demonstração, não de agendamento. As fotos, preços, horários e endereço são ilustrativos.</p></noscript>
+
+  <script>
+    (() => {
+      'use strict';
+      document.documentElement.classList.add('js');
+
+      /* CONFIGURACAO -----------------------------------------------
+         Mantenha modoDemonstracao: true no projeto do portfólio.
+         O número abaixo pertence ao desenvolvedor, não à barbearia.
+
+         PARA ADAPTAR A UM ESTABELECIMENTO REAL:
+         - defina modoDemonstracao: false;
+         - preencha whatsappBarbearia com 55 + DDD + número;
+         - preencha mapsUrl com o link real do Google Maps;
+         - edite horários/endereço/preços/fotos no HTML;
+         - atualize os href de WhatsApp no HTML e o <noscript> para que
+           a versão sem JavaScript também use o contato real;
+         - substitua a descrição e os metadados de demonstração.
+         Nenhuma reserva é criada pelo site: o atendimento é via WhatsApp.
+         ----------------------------------------------------------- */
+      const CONFIGURACAO = {
+        modoDemonstracao: true,
+        whatsappDemonstracao: '5511985093865',
+        whatsappBarbearia: '',
+        mapsUrl: ''
+      };
+
+      const header = document.querySelector('.site-header');
+      const menu = document.getElementById('menu-principal');
+      const toggle = document.querySelector('.menu-toggle');
+      const dialog = document.getElementById('booking-dialog');
+      const dialogLink = document.getElementById('dialog-whatsapp');
+      const selection = document.getElementById('service-selection');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const phoneValid = number => /^55\d{10,11}$/.test(number);
+      const isDemo = CONFIGURACAO.modoDemonstracao;
+      const number = (isDemo ? CONFIGURACAO.whatsappDemonstracao : CONFIGURACAO.whatsappBarbearia).replace(/\D/g, '');
+      let lastTrigger = null;
+
+      // Menu de navegação acessível e não modal.
+      function closeMenu(returnFocus = false) {
+        menu.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menu');
+        if (returnFocus) toggle.focus();
+      }
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        menu.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      });
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+      document.addEventListener('click', event => {
+        if (!header.contains(event.target)) closeMenu();
+      });
+      header.addEventListener('focusout', event => {
+        if (!header.contains(event.relatedTarget)) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMenu(true);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 760) closeMenu();
+      }, { passive: true });
+
+      // Cada serviço lê título e preço do próprio HTML, sem tabela duplicada.
+      function serviceSummary(link) {
+        const card = link.closest('[data-service]');
+        if (!card) return '';
+        const title = card.querySelector('[data-service-title]').textContent.trim();
+        const price = card.querySelector('[data-service-price]').textContent.trim().replace(/^R\$\s*/, 'R$ ');
+        return `${title} · ${price}`;
+      }
+
+      function whatsappUrl(summary) {
+        const message = isDemo
+          ? `Olá, João! Vi a demonstração da Imperium Cuts & Craft e quero um site assim para o meu negócio.${summary ? ` Serviço de exemplo: ${summary}.` : ''} Não é um agendamento real.`
+          : `Olá, Imperium! Vim pelo site e gostaria de agendar${summary ? `: ${summary}` : ' um horário'}. Quais horários estão disponíveis?`;
+        return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+      }
+
+      document.querySelectorAll('[data-whatsapp]').forEach(link => {
+        const summary = serviceSummary(link);
+        if (phoneValid(number)) link.href = whatsappUrl(summary);
+        else {
+          // Segurança: jamais deixar o WhatsApp do desenvolvedor em modo real.
+          link.href = '#visite';
+          link.removeAttribute('target');
+        }
+        if (!isDemo) link.removeAttribute('aria-describedby');
+        link.addEventListener('click', event => {
+          if (!phoneValid(number)) {
+            event.preventDefault();
+            showLocationNotice('O contato por WhatsApp ainda não foi configurado. Volte em breve.');
+            return;
+          }
+          if (!isDemo || typeof dialog.showModal !== 'function') return;
+          event.preventDefault();
+          closeMenu();
+          lastTrigger = link;
+          selection.hidden = !summary;
+          selection.textContent = summary ? `Sua escolha de exemplo: ${summary}` : '';
+          dialogLink.href = whatsappUrl(summary);
+          dialog.showModal();
+        });
+      });
+      document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        // Um botão que estava no menu mobile pode estar oculto após fechar.
+        if (lastTrigger && lastTrigger.getClientRects().length) lastTrigger.focus({ preventScroll: true });
+        else if (lastTrigger && menu.contains(lastTrigger)) toggle.focus({ preventScroll: true });
+      });
+
+      // Localização de demonstração não abre um endereço fictício no Maps.
+      function showLocationNotice(message) {
+        const notice = document.getElementById('location-notice');
+        notice.textContent = message;
+        notice.hidden = false;
+        notice.focus({ preventScroll: true });
+        notice.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+      const routeLink = document.querySelector('[data-route]');
+      let mapsUrl;
+      try { mapsUrl = new URL(CONFIGURACAO.mapsUrl); } catch { mapsUrl = null; }
+      if (!isDemo && mapsUrl && mapsUrl.protocol === 'https:') {
+        routeLink.href = mapsUrl.href;
+        routeLink.target = '_blank';
+        routeLink.rel = 'noopener noreferrer';
+      } else {
+        routeLink.addEventListener('click', event => {
+          event.preventDefault();
+          showLocationNotice(isDemo ? 'Esta é uma demonstração. Nenhum endereço real foi cadastrado para a Imperium Cuts & Craft.' : 'A localização ainda não foi configurada. Confirme o endereço pelo WhatsApp.');
+        });
+      }
+      if (!isDemo) {
+        document.querySelectorAll('[data-demo-only]').forEach(element => { element.hidden = true; });
+        document.querySelector('[data-address-label]').textContent = 'Onde estamos';
+        document.querySelector('[data-contact-label]').textContent = 'Atendimento direto pelo WhatsApp';
+      }
+
+      // Se uma foto real falhar, mantém um espaço limpo, sem ícone quebrado.
+      document.querySelectorAll('[data-photo]').forEach(image => {
+        const fallback = image.closest('[data-media]').querySelector('.image-fallback');
+        const update = () => {
+          const loaded = image.complete && image.naturalWidth > 0;
+          image.hidden = !loaded;
+          fallback.hidden = loaded;
+        };
+        image.addEventListener('load', update);
+        image.addEventListener('error', update);
+        if (image.complete) update();
+      });
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

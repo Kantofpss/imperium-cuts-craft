@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="700" viewBox="0 0 640 700" fill="none">
+  <title>Placeholder de ambiente: cadeira de barbeiro e espelho</title>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="640" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#3C493A"/><stop offset="1" stop-color="#1D281F"/></linearGradient>
+    <linearGradient id="glass" x1="250" y1="70" x2="480" y2="530" gradientUnits="userSpaceOnUse"><stop stop-color="#73806A"/><stop offset=".5" stop-color="#3F5141"/><stop offset="1" stop-color="#253A2D"/></linearGradient>
+    <linearGradient id="leather" x1="210" y1="280" x2="450" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#5F6250"/><stop offset=".4" stop-color="#3B4334"/><stop offset="1" stop-color="#202C23"/></linearGradient>
+    <linearGradient id="metal" x1="210" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#837F64"/><stop offset=".5" stop-color="#C0B99B"/><stop offset="1" stop-color="#706D57"/></linearGradient>
+    <linearGradient id="shade" x1="320" y1="400" x2="320" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#102016" stop-opacity="0"/><stop offset="1" stop-color="#0C170F" stop-opacity=".94"/></linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h640v700H0z"/>
+  <path d="M0 526h640v174H0z" fill="#343F31"/>
+  <path d="m0 611 640-82M0 680l640-82M93 526 0 700m244-174-38 174m148-174 29 174m84-174 93 174" stroke="#5B6550" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M0 79h640M0 88h640M50 0v526M58 0v526M584 0v526M592 0v526" stroke="#A2A280" stroke-opacity=".11"/>
+  <path d="M197 434V150a126 126 0 0 1 252 0v284z" fill="#19291D" stroke="#9A8E67" stroke-width="6"/>
+  <path d="M207 427V151a116 116 0 0 1 232 0v276z" fill="url(#glass)"/>
+  <path d="m217 288 211-148M214 316l214-148" stroke="#C1C5A0" stroke-opacity=".07" stroke-width="17"/>
+  <path d="M318 42v371" stroke="#C3C8A7" stroke-opacity=".1"/>
+  <path d="M178 422h290v15H178z" fill="#645D41"/><path d="M186 438h276v18H186z" fill="#202D21"/>
+  <path d="M122 120v146m16-146v146" stroke="#BBAF7C" stroke-width="3"/>
+  <path d="M119 132h22v120h-22z" fill="#E5CF94" fill-opacity=".14"/><rect x="124" y="137" width="12" height="110" rx="6" fill="#E5CF94"/>
+  <path d="M512 120v146m16-146v146" stroke="#BBAF7C" stroke-width="3"/>
+  <path d="M509 132h22v120h-22z" fill="#E5CF94" fill-opacity=".14"/><rect x="514" y="137" width="12" height="110" rx="6" fill="#E5CF94"/>
+  <path d="M228 406v-28h13v28m-15-29h17v-9h-17m171 39v-19h21v19m-12-18v-8" stroke="#A4A784" stroke-width="2"/>
+  <ellipse cx="332" cy="608" rx="140" ry="24" fill="#0C1B11" fill-opacity=".45"/>
+  <ellipse cx="331" cy="587" rx="80" ry="15" fill="#343E2F" stroke="#8D8C6C" stroke-width="2"/>
+  <ellipse cx="331" cy="581" rx="66" ry="11" fill="url(#metal)"/>
+  <path d="M320 487h23v86h-23z" fill="url(#metal)"/><path d="M311 512h41v16h-41z" fill="#71745A"/>
+  <path d="m402 493 32 53h-60" stroke="url(#metal)" stroke-width="8"/>
+  <path d="m380 546 64-1v9h-64z" fill="#4C5540" stroke="#9C9B79"/>
+  <path d="M236 307c0-18 15-33 33-33h121c18 0 33 15 33 33v147H236z" fill="#1B2A1E" stroke="#A4A17A" stroke-width="3"/>
+  <path d="M249 311c0-12 10-22 22-22h116c12 0 22 10 22 22v125H249z" fill="url(#leather)"/>
+  <path d="M275 297v129m27-129v129m27-129v129m27-129v129m27-129v129" stroke="#8D8E6D" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M215 441h228v34c0 11-10 20-21 20H236c-12 0-21-9-21-20z" fill="#253427" stroke="#9F9D77" stroke-width="3"/>
+  <path d="M228 442h202v20H228z" fill="#5A6049"/>
+  <path d="M219 386v65m222-65v65" stroke="url(#metal)" stroke-width="9"/>
+  <rect x="202" y="374" width="59" height="17" rx="6" fill="#263727" stroke="#939375"/>
+  <rect x="401" y="374" width="59" height="17" rx="6" fill="#263727" stroke="#939375"/>
+  <path d="M318 260v21m22-21v21" stroke="#AAA481" stroke-width="5"/>
+  <rect x="291" y="229" width="77" height="35" rx="10" fill="#3F4B37" stroke="#9C9A76" stroke-width="2"/>
+  <path d="M60 489h51l-5 48H65z" fill="#766D4D"/>
+  <path d="M86 494V371m0 71c-45-24-42-57-42-57 39 7 43 35 42 57Zm0-29c31-27 31-62 31-62-33 9-37 43-31 62Zm0 64c31-8 48-31 48-31-30-12-47 5-48 31Z" fill="#53684A" stroke="#6D7D58" stroke-width="2"/>
+  <path d="M0 0h640v700H0z" fill="url(#shade)"/>
+</svg>
